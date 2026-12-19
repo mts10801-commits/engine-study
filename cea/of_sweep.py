@@ -15,22 +15,22 @@ for name in Fuels:
                   pressure_units='bar', temperature_units='K',
                   cstar_units='m/s', isp_units='sec')
 
-    specific_impulse_sea_level, specific_impulse_vacuum, Combustion_Temperature, Characteristic_Velocity, Gamma = [], [], [], [], []
+    specific_impulse_sea_level, specific_impulse_vacuum, chamber_Temperature, Characteristic_Velocity, Gamma = [], [], [], [], []
 
     for of in Oxidiser_Fuel_Ratio_Values:
         expansion_ratio = cea.get_eps_at_PcOvPe(Pc=Chamber_Pressure, MR=of, PcOvPe=Chamber_Pressure/Pressure_Sea_Level)
         specific_impulse_sea_level.append(cea.estimate_Ambient_Isp(Pc=Chamber_Pressure, MR=of, eps=expansion_ratio, Pamb=Pressure_Sea_Level)[0])
         specific_impulse_vacuum.append(cea.get_Isp(Pc=Chamber_Pressure, MR=of, eps=expansion_ratio))
-        Combustion_Temperature.append(cea.get_Tcomb(Pc=Chamber_Pressure, MR=of))
+        chamber_Temperature.append(cea.get_Tcomb(Pc=Chamber_Pressure, MR=of))
         Characteristic_Velocity.append(cea.get_Cstar(Pc=Chamber_Pressure, MR=of))
         Gamma.append(cea.get_Chamber_MolWt_gamma(Pc=Chamber_Pressure, MR=of, eps=expansion_ratio)[1])
 
     best = np.argmax(specific_impulse_sea_level)
     print(f'{name}: best sea-level Isp {specific_impulse_sea_level[best]:.1f} s at O/F {Oxidiser_Fuel_Ratio_Values[best]:.2f} '
-          f'(vacuum {specific_impulse_vacuum[best]:.1f} s, Tc {Combustion_Temperature[best]:.0f} K)')
+          f'(vacuum {specific_impulse_vacuum[best]:.1f} s, Tc {chamber_Temperature[best]:.0f} K)')
 
     ax[0, 0].plot(Oxidiser_Fuel_Ratio_Values, specific_impulse_sea_level, label=name)
-    ax[0, 1].plot(Oxidiser_Fuel_Ratio_Values, Combustion_Temperature, label=name)
+    ax[0, 1].plot(Oxidiser_Fuel_Ratio_Values, chamber_Temperature, label=name)
     ax[1, 0].plot(Oxidiser_Fuel_Ratio_Values, Characteristic_Velocity, label=name)
     ax[1, 1].plot(Oxidiser_Fuel_Ratio_Values, Gamma, label=name)
     

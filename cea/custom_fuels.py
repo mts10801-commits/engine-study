@@ -36,9 +36,8 @@ if __name__ == '__main__':
         cea = CEA_Obj(
             oxName='LOX', fuelName=name,
             pressure_units='bar', temperature_units='K',
-            cstar_units='m/s', isp_units='sec'
-        )
-        combustion_temp = cea.get_Tcomb(20, 1.3)
+            cstar_units='m/s', isp_units='sec')
+        chamber_temp = cea.get_Tcomb(20, 1.3)
         characteristic_velocity = cea.get_Cstar(20, 1.3)
-        print(f'{name:8s}  Tc = {combustion_temp:.0f} K   c* = {characteristic_velocity:.0f} m/s')
+        print(f'{name:8s}  Tc = {chamber_temp:.0f} K   c* = {characteristic_velocity:.0f} m/s')
        
