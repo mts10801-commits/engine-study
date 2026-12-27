@@ -1,0 +1,15 @@
+quantity,value,units
+Oxidiser to fuel ratio,1.25,-
+Chamber Pressure,20.0,bar
+Expansion Ratio,3.7966025878074583,-
+Chamber Temperature,3027.064672423842,K
+Temperature Check,3027.064672423842,K
+Throat Temperature,2867.803484116343,K
+Characteristic Velocity,1651.518676447862,m/s
+Sea Level Specific Impulse,238.88170229878492,s
+Vacuum Specific Impulse,271.27425882971966,s
+Chamber Molecular Weight,22.902384912655545,g/mol
+Chamber Gamma,1.1294905256180372,-
+Throat Specific Heat Capacity,2.2642879589213805,kJ/kg-K
+Throat Dynamic Viscosity,9.88548312830495e-05,Pa-s
+Throat Prandtl Number,0.6992888757858234,-
